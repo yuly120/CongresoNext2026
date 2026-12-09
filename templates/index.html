@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Congreso NEXT UTXJ 2026 | Yuliana Mendoza Lorenzo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-white: #ffffff;
+      --bg-soft: #fff8fb;
+      --bg-blush: #fdebf2;
+      --pink-pastel: #f7b8d0;
+      --pink-medium: #e77ca5;
+      --pink-deep: #c94c7b;
+      --pink-border: #f6d5e3;
+      --text-dark: #281d22;
+      --text-muted: #6c5861;
+      --shadow-soft: 0 12px 30px rgba(201, 76, 123, 0.07);
+      --shadow-hover: 0 18px 40px rgba(201, 76, 123, 0.13);
+      --radius-lg: 22px;
+      --radius-md: 14px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg-white);
+      color: var(--text-dark);
+      line-height: 1.65;
+    }
+
+    .container { width: min(1140px, 92%); margin: 0 auto; }
+
+    /* NAVBAR */
+    .topbar {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--pink-border);
+    }
+    .topbar-inner {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 16px 0;
+    }
+    .brand {
+      font-weight: 800; font-size: 1.15rem; letter-spacing: -0.02em;
+      color: var(--text-dark); text-decoration: none;
+    }
+    .brand span { color: var(--pink-deep); }
+    .nav-links { display: flex; gap: 22px; flex-wrap: wrap; }
+    .nav-links a {
+      text-decoration: none; color: var(--text-muted);
+      font-weight: 600; font-size: 0.88rem; transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--pink-deep); }
+
+    /* HERO BLANCO Y ROSITA PASTEL */
+    .hero {
+      background: radial-gradient(circle at top right, #fde4ee 0%, #fff9fc 48%, #ffffff 100%);
+      padding: 72px 0 64px;
+      border-bottom: 1px solid var(--pink-border);
+    }
+    .hero-grid {
+      display: grid; grid-template-columns: 1.15fr 0.85fr;
+      gap: 44px; align-items: center;
+    }
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.6rem, 5vw, 4.1rem);
+      line-height: 1.08; margin-bottom: 18px;
+      color: var(--text-dark);
+    }
+    .hero h1 span { color: var(--pink-deep); }
+    .hero-subtitle {
+      color: var(--text-muted); font-size: 1.04rem;
+      margin-bottom: 26px; max-width: 540px;
+    }
+    .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 28px; }
+    .btn {
+      padding: 12px 24px; border-radius: 999px; font-weight: 700;
+      font-size: 0.92rem; text-decoration: none; transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--pink-medium), var(--pink-deep));
+      color: #fff; box-shadow: 0 10px 24px rgba(201, 76, 123, 0.24);
+    }
+    .btn-primary:hover { transform: translateY(-2px); }
+    .btn-secondary {
+      background: var(--bg-white); color: var(--pink-deep);
+      border: 1.5px solid var(--pink-pastel);
+    }
+    .btn-secondary:hover { background: var(--bg-blush); }
+
+    .student-meta {
+      font-size: 0.9rem; color: var(--text-muted);
+      border-left: 3px solid var(--pink-medium);
+      padding-left: 14px;
+    }
+    .student-meta strong { display: block; color: var(--text-dark); font-size: 0.98rem; }
+
+    .hero-visual { position: relative; }
+    .hero-frame {
+      border-radius: 36px 36px 22px 22px;
+      overflow: hidden;
+      border: 3px solid var(--pink-pastel);
+      box-shadow: var(--shadow-hover);
+      background: var(--bg-blush);
+      aspect-ratio: 4 / 3;
+      display: grid;
+      place-items: center;
+    }
+    .hero-frame img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+    }
+    .hero-sticky-note {
+      position: absolute; bottom: -18px; left: -16px;
+      background: var(--bg-blush);
+      border: 1.5px solid var(--pink-pastel);
+      border-radius: 16px;
+      padding: 16px 20px;
+      box-shadow: var(--shadow-soft);
+      transform: rotate(-2deg);
+      max-width: 290px;
+    }
+    .hero-sticky-note strong {
+      font-family: 'Playfair Display', serif;
+      display: block; font-size: 1.12rem; color: var(--pink-deep);
+      line-height: 1.25; margin-bottom: 4px;
+    }
+    .hero-sticky-note span {
+      font-size: 0.78rem; font-weight: 700; color: var(--text-muted);
+    }
+
+    /* SECCIONES */
+    .section { padding: 72px 0; background-color: var(--bg-white); }
+    .section-alt {
+      background-color: var(--bg-soft);
+      border-top: 1px solid var(--pink-border);
+      border-bottom: 1px solid var(--pink-border);
+    }
+    .eyebrow {
+      display: inline-block; font-size: 0.76rem; font-weight: 800;
+      text-transform: uppercase; letter-spacing: 0.1em;
+      color: var(--pink-deep); margin-bottom: 8px;
+    }
+    .section-header { margin-bottom: 40px; }
+    .section-header h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 3.5vw, 2.75rem);
+      line-height: 1.15; margin-bottom: 10px;
+    }
+    .section-header p { color: var(--text-muted); max-width: 660px; }
+
+    /* PONENCIAS GRID */
+    .ponencias-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(255px, 1fr));
+      gap: 18px;
+    }
+    .ponencia-card {
+      background: var(--bg-white);
+      border: 1px solid var(--pink-border);
+      border-radius: var(--radius-md);
+      padding: 22px;
+      text-decoration: none; color: inherit;
+      display: flex; flex-direction: column; justify-content: space-between;
+      transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+    }
+    .ponencia-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-hover);
+      border-color: var(--pink-medium);
+    }
+    .ponencia-tag {
+      font-size: 0.75rem; font-weight: 700; color: var(--pink-deep);
+      margin-bottom: 10px; display: block;
+    }
+    .ponencia-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.14rem; line-height: 1.3; margin-bottom: 10px;
+    }
+    .ponencia-card .speaker {
+      font-size: 0.85rem; color: var(--text-muted); margin-bottom: 16px;
+    }
+    .ponencia-link {
+      font-size: 0.82rem; font-weight: 700; color: var(--pink-deep);
+    }
+
+    /* CONTROLES LÍNEA DE TIEMPO */
+    .timeline-controls {
+      display: flex; flex-wrap: wrap; gap: 10px; align-items: center;
+      margin-bottom: 32px;
+    }
+    .filter-btn {
+      border: 1.5px solid var(--pink-pastel); background: var(--bg-white);
+      color: var(--pink-deep); padding: 8px 16px; border-radius: 999px;
+      font-weight: 700; font-size: 0.84rem; cursor: pointer; transition: all 0.2s;
+    }
+    .filter-btn.active, .filter-btn:hover {
+      background: var(--pink-deep); color: #fff; border-color: var(--pink-deep);
+    }
+    .search-input {
+      flex: 1; min-width: 220px;
+      padding: 10px 18px; border-radius: 999px;
+      border: 1.5px solid var(--pink-border);
+      background: var(--bg-white); font-family: inherit;
+      font-size: 0.9rem; color: var(--text-dark); outline: none;
+    }
+    .search-input:focus { border-color: var(--pink-medium); }
+
+    /* TIMELINE */
+    .timeline { position: relative; padding-left: 38px; }
+    .timeline::before {
+      content: ''; position: absolute; left: 15px; top: 0; bottom: 0; width: 2.5px;
+      background: linear-gradient(to bottom, var(--pink-pastel), var(--pink-medium), var(--pink-pastel));
+    }
+    .timeline-item { position: relative; margin-bottom: 28px; }
+    .timeline-item.hidden { display: none; }
+    .timeline-marker {
+      position: absolute; left: -38px; top: 24px; width: 32px; height: 32px;
+      border-radius: 50%; background: var(--bg-white); border: 2.5px solid var(--pink-medium);
+      color: var(--pink-deep); font-size: 0.78rem; font-weight: 800;
+      display: grid; place-items: center;
+    }
+    .marker-taller { background: var(--pink-deep); color: #fff; border-color: var(--pink-deep); }
+
+    .timeline-card {
+      background: var(--bg-white);
+      border: 1px solid var(--pink-border);
+      border-radius: var(--radius-lg);
+      padding: 26px;
+      box-shadow: var(--shadow-soft);
+    }
+    .taller-highlight {
+      border: 1.5px solid var(--pink-pastel);
+      background: linear-gradient(to bottom right, #ffffff, #fff7fa);
+    }
+    .card-top {
+      display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .pill-type {
+      font-size: 0.72rem; font-weight: 800; text-transform: uppercase;
+      letter-spacing: 0.06em; padding: 4px 12px; border-radius: 999px;
+      background: var(--bg-blush); color: var(--pink-deep);
+      border: 1px solid var(--pink-pastel);
+    }
+    .pill-taller { background: var(--pink-deep); color: #fff; border-color: var(--pink-deep); }
+    .card-date { font-size: 0.82rem; color: var(--text-muted); font-weight: 600; }
+
+    .timeline-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.38rem; line-height: 1.25; margin-bottom: 6px;
+    }
+    .speaker-name { font-size: 0.92rem; font-weight: 700; color: var(--pink-deep); margin-bottom: 14px; }
+
+    .desc-propia {
+      background: var(--bg-soft);
+      border-left: 3.5px solid var(--pink-medium);
+      border-radius: 0 12px 12px 0;
+      padding: 14px 18px;
+      font-size: 0.95rem;
+      color: var(--text-dark);
+      margin-bottom: 14px;
+    }
+
+    .evidence-box {
+      margin-top: 14px;
+    }
+    .evidence-label {
+      display: block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--pink-deep);
+      margin-bottom: 8px;
+    }
+    .evidence-box img {
+      width: 220px; height: 138px; object-fit: cover;
+      border-radius: 12px; border: 1.5px solid var(--pink-border);
+      cursor: zoom-in; transition: transform 0.2s, border-color 0.2s;
+    }
+    .evidence-box img:hover { transform: scale(1.03); border-color: var(--pink-deep); }
+
+    /* TALLERES SECCIÓN */
+    .talleres-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 26px;
+    }
+    .taller-box {
+      background: var(--bg-white); border: 1.5px solid var(--pink-border);
+      border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-soft);
+    }
+    .taller-box img {
+      width: 100%; height: 240px; object-fit: cover; display: block; cursor: zoom-in;
+    }
+    .taller-box-body { padding: 24px; }
+    .taller-box-body h3 {
+      font-family: 'Playfair Display', serif; font-size: 1.32rem; margin-bottom: 8px;
+    }
+    .taller-instructor { font-size: 0.88rem; color: var(--pink-deep); font-weight: 700; margin-bottom: 12px; }
+    .taller-text { font-size: 0.94rem; color: var(--text-muted); margin-bottom: 16px; }
+    .taller-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .taller-chips span {
+      background: var(--bg-blush); color: var(--pink-deep);
+      font-size: 0.76rem; font-weight: 700; padding: 4px 12px; border-radius: 999px;
+    }
+
+    /* ÁLBUM DE EVIDENCIAS (HASTA ABAJO) */
+    .gallery-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(245px, 1fr));
+      gap: 18px;
+    }
+    .gallery-item {
+      background: var(--bg-white); border: 1.5px solid var(--pink-border);
+      border-radius: var(--radius-md); overflow: hidden; box-shadow: var(--shadow-soft);
+      cursor: zoom-in; transition: transform 0.2s, border-color 0.2s;
+    }
+    .gallery-item:hover { transform: translateY(-4px); border-color: var(--pink-medium); }
+    .gallery-item img { width: 100%; height: 185px; object-fit: cover; display: block; }
+    .gallery-item figcaption { padding: 12px 14px; font-size: 0.84rem; font-weight: 600; color: var(--text-dark); }
+
+    /* REFLEXIÓN FINAL */
+    .closing-note-banner {
+      background: var(--bg-blush);
+      border-left: 4px solid var(--pink-medium);
+      border-radius: 0 14px 14px 0;
+      padding: 14px 18px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 28px;
+    }
+    .reflections-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 22px;
+    }
+    .reflection-card {
+      background: var(--bg-white);
+      border: 1.5px solid var(--pink-border);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-direction: column;
+    }
+    .reflection-num {
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--pink-deep);
+      margin-bottom: 8px;
+    }
+    .reflection-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.48rem;
+      color: var(--text-dark);
+      padding-bottom: 14px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--pink-border);
+    }
+    .reflection-card p {
+      font-size: 0.94rem;
+      color: var(--text-muted);
+      line-height: 1.72;
+    }
+
+    /* FOOTER */
+    .footer {
+      background: var(--bg-blush); border-top: 1px solid var(--pink-pastel);
+      padding: 28px 0; text-align: center; font-size: 0.88rem; color: var(--text-muted);
+    }
+    .footer strong { color: var(--pink-deep); }
+
+    /* MODAL */
+    .modal {
+      display: none; position: fixed; z-index: 999; inset: 0;
+      background: rgba(34, 20, 27, 0.88); padding: 30px 16px;
+      flex-direction: column; align-items: center; justify-content: center;
+    }
+    .modal.open { display: flex; }
+    .modal-content { max-width: 90%; max-height: 80vh; border-radius: 14px; border: 3px solid var(--pink-pastel); }
+    .modal-caption { color: #fff; margin-top: 12px; font-size: 0.94rem; text-align: center; }
+    .modal-close { position: absolute; top: 18px; right: 28px; color: #fff; font-size: 2.2rem; cursor: pointer; }
+
+    @media (max-width: 820px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      .hero-sticky-note { position: static; margin-top: 14px; transform: none; max-width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVEGACIÓN -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#inicio" class="brand">Congreso <span>NEXT 2026</span></a>
+      <nav class="nav-links">
+        <a href="#ponencias">Ponencias</a>
+        <a href="#linea-tiempo">Mi recorrido</a>
+        <a href="#talleres">Talleres</a>
+        <a href="#reflexion">Mi reflexión</a>
+        <a href="#evidencias">Álbum de evidencias</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section id="inicio" class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="eyebrow">2° Congreso Internacional NEXT UTXJ 2026</span>
+        <h1>Ideas que inspiran.<br /><span>Prácticas que enseñan.</span></h1>
+        <p class="hero-subtitle">
+          Un resumen de las conferencias, mis apuntes y los talleres prácticos en los que participé sobre inteligencia artificial, programación en Python y pruebas de software.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#linea-tiempo" class="btn btn-primary">Explorar mi recorrido</a>
+          <a href="#evidencias" class="btn btn-secondary">Ver álbum de evidencias</a>
+        </div>
+
+        <div class="student-meta">
+          <strong>Yuliana Mendoza Lorenzo · Matrícula 240808</strong>
+          <span>Ingeniería en Tecnologías de la Información e Innovación Digital (ITIID) · Universidad Tecnológica de Xicotepec de Juárez</span>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="hero-frame">
+          {% if portada %}
+            <img src="{{ portada }}" alt="2° Congreso Internacional NEXT UTXJ 2026" />
+          {% endif %}
+        </div>
+        <div class="hero-sticky-note">
+          <strong>Probar, programar y detectar fallos también es aprender.</strong>
+          <span>2° Congreso Internacional NEXT UTXJ 2026</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DIRECTO A MIS APUNTES -->
+  <section id="ponencias" class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">Directo a mis apuntes</span>
+        <h2>Las ponencias en las que participé</h2>
+        <p>Selecciona un tema para ir a mi resumen en mis propias palabras y su evidencia.</p>
+      </div>
+
+      <div class="ponencias-grid">
+        {% for ev in eventos if ev.tipo == 'Conferencia' %}
+        <a href="#evento-{{ ev.num }}" class="ponencia-card">
+          <div>
+            <span class="ponencia-tag">{{ ev.dia }}</span>
+            <h3>{{ ev.titulo }}</h3>
+            <p class="speaker">{{ ev.ponente }}</p>
+          </div>
+          <span class="ponencia-link">Ver resumen →</span>
+        </a>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <!-- LÍNEA DE TIEMPO -->
+  <section id="linea-tiempo" class="section section-alt">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">De la curiosidad a la práctica</span>
+        <h2>Mi línea de aprendizaje</h2>
+        <p>Recorrido por día con lo que entendí de cada conferencia y lo que hice en los talleres prácticos.</p>
+      </div>
+
+      <div class="timeline-controls">
+        <button class="filter-btn active" data-filter="all">Todo ({{ eventos|length }})</button>
+        <button class="filter-btn" data-filter="Lunes 23 Nov">Lunes 23</button>
+        <button class="filter-btn" data-filter="Miércoles 25 Nov">Miércoles 25</button>
+        <button class="filter-btn" data-filter="Jueves 26 Nov">Jueves 26</button>
+        <button class="filter-btn" data-filter="Viernes 27 Nov">Viernes 27</button>
+        <button class="filter-btn" data-filter="Taller">Talleres</button>
+        <input type="text" id="searchInput" class="search-input" placeholder="Buscar tema o ponente..." />
+      </div>
+
+      <div class="timeline" id="timelineList">
+        {% for ev in eventos %}
+        <article id="evento-{{ ev.num }}" class="timeline-item" data-tipo="{{ ev.tipo }}" data-dia="{{ ev.dia }}">
+          <div class="timeline-marker {% if ev.tipo == 'Taller' %}marker-taller{% endif %}">{{ ev.num }}</div>
+          <div class="timeline-card {% if ev.tipo == 'Taller' %}taller-highlight{% endif %}">
+            <div class="card-top">
+              <span class="pill-type {% if ev.tipo == 'Taller' %}pill-taller{% endif %}">{{ ev.tipo }}</span>
+              <span class="card-date">{{ ev.fecha }}</span>
+            </div>
+            <h3>{{ ev.titulo }}</h3>
+            <p class="speaker-name">{{ ev.ponente }}</p>
+            <div class="desc-propia">{{ ev.descripcion }}</div>
+            {% if ev.imagen %}
+            <div class="evidence-box">
+              <span class="evidence-label">Evidencia:</span>
+              <img src="{{ ev.imagen }}" alt="Evidencia · {{ ev.titulo }}" onclick="openModal(this)" />
+            </div>
+            {% endif %}
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <!-- APARTADO DE TALLERES -->
+  <section id="talleres" class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">Aprender Haciendo</span>
+        <h2>Talleres Prácticos · Jueves 26 de noviembre</h2>
+        <p>Mi experiencia trabajando directamente en Google Colab con Python y probando un juego en tiempo real para encontrar fallos.</p>
+      </div>
+
+      <div class="talleres-grid">
+        <div class="taller-box">
+          <img src="/static/img/evidenciaorvitakids.jpeg" alt="Taller Búsqueda de Bugs en OrbitaKids" onclick="openModal(this)" />
+          <div class="taller-box-body">
+            <h3>Houston, tenemos un bug: pruebas y observabilidad en OrbitaKids</h3>
+            <p class="taller-instructor">Ing. René Jesús Nochebuena Guerrero · Lab 1</p>
+            <p class="taller-text">
+              Este taller estuvo muy interesante porque fue totalmente práctico: hicimos una práctica con un juego en tiempo real llamado <strong>OrbitaKids</strong> que nos compartió el ingeniero. Ahí nos pusimos a detectar fallos (bugs) directamente en el juego y vimos en tiempo real cómo actuaba y respondía el sistema ante cada error.
+            </p>
+            <div class="taller-chips">
+              <span>Juego en tiempo real</span>
+              <span>Detección de bugs</span>
+              <span>Práctica en vivo</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="taller-box">
+          <img src="/static/img/talleringenieria.png" alt="Taller Ingeniería de Prompts y LLMs en Python" onclick="openModal(this)" />
+          <div class="taller-box-body">
+            <h3>Ingeniería de Prompts y LLMs: Integración en Python</h3>
+            <p class="taller-instructor">M.C.I.C. Alan Carlos Curiel, M.C.C. Antonello Garibaldi y D.C.C. Emmanuel Alejandro Ruiz (CIC - IPN)</p>
+            <p class="taller-text">
+              En este taller aprendí a utilizar <strong>Google Colab</strong>, trabajamos directamente con código en <strong>Python</strong> y aprendimos a usar <strong>LLMs en Python</strong> escribiendo instrucciones (prompts) claras para armar ejercicios prácticos y revisar que todo funcionara bien.
+            </p>
+            <div class="taller-chips">
+              <span>Google Colab</span>
+              <span>Código en Python</span>
+              <span>LLMs en Python</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REFLEXIÓN FINAL -->
+  <section id="reflexion" class="section section-alt">
+    <div class="container">
+      <div class="section-header">
+        <h2>Mi siguiente paso empieza aquí.</h2>
+        <p>Mis conclusiones, mis puntos de interés y mi meta personal.</p>
+      </div>
+
+      <div class="closing-note-banner">
+        Reflexión personal sobre lo que aprendí en las conferencias y en los talleres prácticos del Congreso NEXT 2026.
+      </div>
+
+      <div class="reflections-grid">
+        <div class="reflection-card">
+          <span class="reflection-num">01</span>
+          <h3>Mis conclusiones</h3>
+          <p>
+            Participar en el Congreso NEXT 2026 me ayudó a entender mejor cómo se aplica en la vida real lo que vemos en la carrera. Las conferencias me dieron una idea más clara sobre la inteligencia artificial, la seguridad digital y el manejo de datos, pero lo que más me gustó fueron los talleres prácticos. Probar un juego en tiempo real para buscar bugs y trabajar con Python y LLMs en Google Colab me dejó claro que no basta con programar algo rápido: también hay que saber revisarlo, probarlo y asegurarse de que funcione bien.
+          </p>
+        </div>
+
+        <div class="reflection-card">
+          <span class="reflection-num">02</span>
+          <h3>Mis puntos de interés</h3>
+          <p>
+            Los temas que más llamaron mi atención fueron el uso de modelos de lenguaje (LLMs) aplicados en Python y Google Colab, así como el área de pruebas de software para encontrar fallos y observar cómo responde una aplicación en tiempo real. También me interesó bastante cómo prevenir engaños digitales y cómo limpiar y analizar datos para tomar buenas decisiones en un proyecto.
+          </p>
+        </div>
+
+        <div class="reflection-card">
+          <span class="reflection-num">03</span>
+          <h3>Mi meta personal</h3>
+          <p>
+            Para las próximas semanas quiero seguir practicando en Google Colab con ejercicios en Python apoyándome en prompts bien hechos, sin dejar de revisar por mi cuenta cada línea de código. Además, en mis siguientes prácticas y proyectos escolares quiero tomarme el tiempo de hacer pruebas reales para detectar fallos antes de entregarlos y subir mis avances bien ordenados a mi repositorio en GitHub.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ÁLBUM DE EVIDENCIAS (HASTA ABAJO) -->
+  <section id="evidencias" class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">La experiencia, en imágenes</span>
+        <h2>Álbum de evidencias</h2>
+        <p>Capturas y fotografías de las conferencias y talleres prácticos del Congreso NEXT 2026. Haz clic en cualquiera para verla más grande.</p>
+      </div>
+
+      <div class="gallery-grid">
+        {% for item in album %}
+        <figure class="gallery-item" onclick="openModal(this.querySelector('img'))">
+          <img src="{{ item.imagen }}" alt="{{ item.titulo }}" />
+          <figcaption>{{ item.titulo }}</figcaption>
+        </figure>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <p><strong>Yuliana Mendoza Lorenzo</strong> · Matrícula 240808 · Ingeniería en Tecnologías de la Información e Innovación Digital</p>
+      <p>Universidad Tecnológica de Xicotepec de Juárez · 2° Congreso Internacional NEXT UTXJ 2026</p>
+    </div>
+  </footer>
+
+  <div id="imageModal" class="modal" onclick="closeModal()">
+    <span class="modal-close">&times;</span>
+    <img class="modal-content" id="modalImg" alt="Evidencia ampliada" />
+    <p id="modalCaption" class="modal-caption"></p>
+  </div>
+
+  <script>
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const timelineItems = document.querySelectorAll('.timeline-item');
+    const searchInput = document.getElementById('searchInput');
+
+    let currentFilter = 'all';
+
+    function filterTimeline() {
+      const query = searchInput.value.toLowerCase().trim();
+      timelineItems.forEach((item) => {
+        const tipo = item.getAttribute('data-tipo');
+        const dia = item.getAttribute('data-dia');
+        const text = item.textContent.toLowerCase();
+        const matchesFilter = currentFilter === 'all' || tipo === currentFilter || dia === currentFilter;
+        const matchesSearch = !query || text.includes(query);
+        item.classList.toggle('hidden', !(matchesFilter && matchesSearch));
+      });
+    }
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentFilter = btn.getAttribute('data-filter');
+        filterTimeline();
+      });
+    });
+
+    searchInput.addEventListener('input', filterTimeline);
+
+    function openModal(imgElement) {
+      const modal = document.getElementById('imageModal');
+      document.getElementById('modalImg').src = imgElement.src;
+      document.getElementById('modalCaption').textContent = imgElement.alt || 'Evidencia Congreso NEXT 2026';
+      modal.classList.add('open');
+    }
+
+    function closeModal() {
+      document.getElementById('imageModal').classList.remove('open');
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeModal();
+    });
+  </script>
+</body>
+</html>
