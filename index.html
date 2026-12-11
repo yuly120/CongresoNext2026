@@ -1,0 +1,1379 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Congreso NEXT UTXJ 2026 | Yuliana Mendoza Lorenzo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-white: #ffffff;
+      --bg-soft: #fff8fb;
+      --bg-blush: #fdebf2;
+      --pink-pastel: #f7b8d0;
+      --pink-medium: #e77ca5;
+      --pink-deep: #c94c7b;
+      --pink-border: #f6d5e3;
+      --text-dark: #281d22;
+      --text-muted: #6c5861;
+      --shadow-soft: 0 12px 30px rgba(201, 76, 123, 0.07);
+      --shadow-hover: 0 18px 40px rgba(201, 76, 123, 0.13);
+      --radius-lg: 22px;
+      --radius-md: 14px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg-white);
+      color: var(--text-dark);
+      line-height: 1.65;
+    }
+
+    .container { width: min(1140px, 92%); margin: 0 auto; }
+
+    /* NAVBAR */
+    .topbar {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--pink-border);
+    }
+    .topbar-inner {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 16px 0;
+    }
+    .brand {
+      font-weight: 800; font-size: 1.15rem; letter-spacing: -0.02em;
+      color: var(--text-dark); text-decoration: none;
+    }
+    .brand span { color: var(--pink-deep); }
+    .nav-links { display: flex; gap: 22px; flex-wrap: wrap; }
+    .nav-links a {
+      text-decoration: none; color: var(--text-muted);
+      font-weight: 600; font-size: 0.88rem; transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--pink-deep); }
+
+    /* HERO BLANCO Y ROSITA PASTEL */
+    .hero {
+      background: radial-gradient(circle at top right, #fde4ee 0%, #fff9fc 48%, #ffffff 100%);
+      padding: 72px 0 64px;
+      border-bottom: 1px solid var(--pink-border);
+    }
+    .hero-grid {
+      display: grid; grid-template-columns: 1.15fr 0.85fr;
+      gap: 44px; align-items: center;
+    }
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.6rem, 5vw, 4.1rem);
+      line-height: 1.08; margin-bottom: 18px;
+      color: var(--text-dark);
+    }
+    .hero h1 span { color: var(--pink-deep); }
+    .hero-subtitle {
+      color: var(--text-muted); font-size: 1.04rem;
+      margin-bottom: 26px; max-width: 540px;
+    }
+    .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 28px; }
+    .btn {
+      padding: 12px 24px; border-radius: 999px; font-weight: 700;
+      font-size: 0.92rem; text-decoration: none; transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--pink-medium), var(--pink-deep));
+      color: #fff; box-shadow: 0 10px 24px rgba(201, 76, 123, 0.24);
+    }
+    .btn-primary:hover { transform: translateY(-2px); }
+    .btn-secondary {
+      background: var(--bg-white); color: var(--pink-deep);
+      border: 1.5px solid var(--pink-pastel);
+    }
+    .btn-secondary:hover { background: var(--bg-blush); }
+
+    .student-meta {
+      font-size: 0.9rem; color: var(--text-muted);
+      border-left: 3px solid var(--pink-medium);
+      padding-left: 14px;
+    }
+    .student-meta strong { display: block; color: var(--text-dark); font-size: 0.98rem; }
+
+    .hero-visual { position: relative; }
+    .hero-frame {
+      border-radius: 36px 36px 22px 22px;
+      overflow: hidden;
+      border: 3px solid var(--pink-pastel);
+      box-shadow: var(--shadow-hover);
+      background: var(--bg-blush);
+      aspect-ratio: 4 / 3;
+      display: grid;
+      place-items: center;
+    }
+    .hero-frame img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+    }
+    .hero-sticky-note {
+      position: absolute; bottom: -18px; left: -16px;
+      background: var(--bg-blush);
+      border: 1.5px solid var(--pink-pastel);
+      border-radius: 16px;
+      padding: 16px 20px;
+      box-shadow: var(--shadow-soft);
+      transform: rotate(-2deg);
+      max-width: 290px;
+    }
+    .hero-sticky-note strong {
+      font-family: 'Playfair Display', serif;
+      display: block; font-size: 1.12rem; color: var(--pink-deep);
+      line-height: 1.25; margin-bottom: 4px;
+    }
+    .hero-sticky-note span {
+      font-size: 0.78rem; font-weight: 700; color: var(--text-muted);
+    }
+
+    /* SECCIONES */
+    .section { padding: 72px 0; background-color: var(--bg-white); }
+    .section-alt {
+      background-color: var(--bg-soft);
+      border-top: 1px solid var(--pink-border);
+      border-bottom: 1px solid var(--pink-border);
+    }
+    .eyebrow {
+      display: inline-block; font-size: 0.76rem; font-weight: 800;
+      text-transform: uppercase; letter-spacing: 0.1em;
+      color: var(--pink-deep); margin-bottom: 8px;
+    }
+    .section-header { margin-bottom: 40px; }
+    .section-header h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 3.5vw, 2.75rem);
+      line-height: 1.15; margin-bottom: 10px;
+    }
+    .section-header p { color: var(--text-muted); max-width: 660px; }
+
+    /* PONENCIAS GRID */
+    .ponencias-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(255px, 1fr));
+      gap: 18px;
+    }
+    .ponencia-card {
+      background: var(--bg-white);
+      border: 1px solid var(--pink-border);
+      border-radius: var(--radius-md);
+      padding: 22px;
+      text-decoration: none; color: inherit;
+      display: flex; flex-direction: column; justify-content: space-between;
+      transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+    }
+    .ponencia-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-hover);
+      border-color: var(--pink-medium);
+    }
+    .ponencia-tag {
+      font-size: 0.75rem; font-weight: 700; color: var(--pink-deep);
+      margin-bottom: 10px; display: block;
+    }
+    .ponencia-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.14rem; line-height: 1.3; margin-bottom: 10px;
+    }
+    .ponencia-card .speaker {
+      font-size: 0.85rem; color: var(--text-muted); margin-bottom: 16px;
+    }
+    .ponencia-link {
+      font-size: 0.82rem; font-weight: 700; color: var(--pink-deep);
+    }
+
+    /* CONTROLES LÍNEA DE TIEMPO */
+    .timeline-controls {
+      display: flex; flex-wrap: wrap; gap: 10px; align-items: center;
+      margin-bottom: 32px;
+    }
+    .filter-btn {
+      border: 1.5px solid var(--pink-pastel); background: var(--bg-white);
+      color: var(--pink-deep); padding: 8px 16px; border-radius: 999px;
+      font-weight: 700; font-size: 0.84rem; cursor: pointer; transition: all 0.2s;
+    }
+    .filter-btn.active, .filter-btn:hover {
+      background: var(--pink-deep); color: #fff; border-color: var(--pink-deep);
+    }
+    .search-input {
+      flex: 1; min-width: 220px;
+      padding: 10px 18px; border-radius: 999px;
+      border: 1.5px solid var(--pink-border);
+      background: var(--bg-white); font-family: inherit;
+      font-size: 0.9rem; color: var(--text-dark); outline: none;
+    }
+    .search-input:focus { border-color: var(--pink-medium); }
+
+    /* TIMELINE */
+    .timeline { position: relative; padding-left: 38px; }
+    .timeline::before {
+      content: ''; position: absolute; left: 15px; top: 0; bottom: 0; width: 2.5px;
+      background: linear-gradient(to bottom, var(--pink-pastel), var(--pink-medium), var(--pink-pastel));
+    }
+    .timeline-item { position: relative; margin-bottom: 28px; }
+    .timeline-item.hidden { display: none; }
+    .timeline-marker {
+      position: absolute; left: -38px; top: 24px; width: 32px; height: 32px;
+      border-radius: 50%; background: var(--bg-white); border: 2.5px solid var(--pink-medium);
+      color: var(--pink-deep); font-size: 0.78rem; font-weight: 800;
+      display: grid; place-items: center;
+    }
+    .marker-taller { background: var(--pink-deep); color: #fff; border-color: var(--pink-deep); }
+
+    .timeline-card {
+      background: var(--bg-white);
+      border: 1px solid var(--pink-border);
+      border-radius: var(--radius-lg);
+      padding: 26px;
+      box-shadow: var(--shadow-soft);
+    }
+    .taller-highlight {
+      border: 1.5px solid var(--pink-pastel);
+      background: linear-gradient(to bottom right, #ffffff, #fff7fa);
+    }
+    .card-top {
+      display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .pill-type {
+      font-size: 0.72rem; font-weight: 800; text-transform: uppercase;
+      letter-spacing: 0.06em; padding: 4px 12px; border-radius: 999px;
+      background: var(--bg-blush); color: var(--pink-deep);
+      border: 1px solid var(--pink-pastel);
+    }
+    .pill-taller { background: var(--pink-deep); color: #fff; border-color: var(--pink-deep); }
+    .card-date { font-size: 0.82rem; color: var(--text-muted); font-weight: 600; }
+
+    .timeline-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.38rem; line-height: 1.25; margin-bottom: 6px;
+    }
+    .speaker-name { font-size: 0.92rem; font-weight: 700; color: var(--pink-deep); margin-bottom: 14px; }
+
+    .desc-propia {
+      background: var(--bg-soft);
+      border-left: 3.5px solid var(--pink-medium);
+      border-radius: 0 12px 12px 0;
+      padding: 14px 18px;
+      font-size: 0.95rem;
+      color: var(--text-dark);
+      margin-bottom: 14px;
+    }
+
+    .evidence-box {
+      margin-top: 14px;
+    }
+    .evidence-label {
+      display: block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--pink-deep);
+      margin-bottom: 8px;
+    }
+    .evidence-box img {
+      width: 220px; height: 138px; object-fit: cover;
+      border-radius: 12px; border: 1.5px solid var(--pink-border);
+      cursor: zoom-in; transition: transform 0.2s, border-color 0.2s;
+    }
+    .evidence-box img:hover { transform: scale(1.03); border-color: var(--pink-deep); }
+
+    /* TALLERES SECCIÓN */
+    .talleres-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 26px;
+    }
+    .taller-box {
+      background: var(--bg-white); border: 1.5px solid var(--pink-border);
+      border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-soft);
+    }
+    .taller-box img {
+      width: 100%; height: 240px; object-fit: cover; display: block; cursor: zoom-in;
+    }
+    .taller-box-body { padding: 24px; }
+    .taller-box-body h3 {
+      font-family: 'Playfair Display', serif; font-size: 1.32rem; margin-bottom: 8px;
+    }
+    .taller-instructor { font-size: 0.88rem; color: var(--pink-deep); font-weight: 700; margin-bottom: 12px; }
+    .taller-text { font-size: 0.94rem; color: var(--text-muted); margin-bottom: 16px; }
+    .taller-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .taller-chips span {
+      background: var(--bg-blush); color: var(--pink-deep);
+      font-size: 0.76rem; font-weight: 700; padding: 4px 12px; border-radius: 999px;
+    }
+
+    /* ÁLBUM DE EVIDENCIAS (HASTA ABAJO) */
+    .gallery-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(245px, 1fr));
+      gap: 18px;
+    }
+    .gallery-item {
+      background: var(--bg-white); border: 1.5px solid var(--pink-border);
+      border-radius: var(--radius-md); overflow: hidden; box-shadow: var(--shadow-soft);
+      cursor: zoom-in; transition: transform 0.2s, border-color 0.2s;
+    }
+    .gallery-item:hover { transform: translateY(-4px); border-color: var(--pink-medium); }
+    .gallery-item img { width: 100%; height: 185px; object-fit: cover; display: block; }
+    .gallery-item figcaption { padding: 12px 14px; font-size: 0.84rem; font-weight: 600; color: var(--text-dark); }
+
+    /* REFLEXIÓN FINAL */
+    .closing-note-banner {
+      background: var(--bg-blush);
+      border-left: 4px solid var(--pink-medium);
+      border-radius: 0 14px 14px 0;
+      padding: 14px 18px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 28px;
+    }
+    .reflections-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 22px;
+    }
+    .reflection-card {
+      background: var(--bg-white);
+      border: 1.5px solid var(--pink-border);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-direction: column;
+    }
+    .reflection-num {
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--pink-deep);
+      margin-bottom: 8px;
+    }
+    .reflection-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.48rem;
+      color: var(--text-dark);
+      padding-bottom: 14px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--pink-border);
+    }
+    .reflection-card p {
+      font-size: 0.94rem;
+      color: var(--text-muted);
+      line-height: 1.72;
+    }
+
+    /* FOOTER */
+    .footer {
+      background: var(--bg-blush); border-top: 1px solid var(--pink-pastel);
+      padding: 28px 0; text-align: center; font-size: 0.88rem; color: var(--text-muted);
+    }
+    .footer strong { color: var(--pink-deep); }
+
+    /* MODAL */
+    .modal {
+      display: none; position: fixed; z-index: 999; inset: 0;
+      background: rgba(34, 20, 27, 0.88); padding: 30px 16px;
+      flex-direction: column; align-items: center; justify-content: center;
+    }
+    .modal.open { display: flex; }
+    .modal-content { max-width: 90%; max-height: 80vh; border-radius: 14px; border: 3px solid var(--pink-pastel); }
+    .modal-caption { color: #fff; margin-top: 12px; font-size: 0.94rem; text-align: center; }
+    .modal-close { position: absolute; top: 18px; right: 28px; color: #fff; font-size: 2.2rem; cursor: pointer; }
+
+    @media (max-width: 820px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      .hero-sticky-note { position: static; margin-top: 14px; transform: none; max-width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVEGACIÓN -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#inicio" class="brand">Congreso <span>NEXT 2026</span></a>
+      <nav class="nav-links">
+        <a href="#ponencias">Ponencias</a>
+        <a href="#linea-tiempo">Mi recorrido</a>
+        <a href="#talleres">Talleres</a>
+        <a href="#reflexion">Mi reflexión</a>
+        <a href="#evidencias">Álbum de evidencias</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section id="inicio" class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="eyebrow">2° Congreso Internacional NEXT UTXJ 2026</span>
+        <h1>Ideas que inspiran.<br /><span>Prácticas que enseñan.</span></h1>
+        <p class="hero-subtitle">
+          Un resumen de las conferencias, mis apuntes y los talleres prácticos en los que participé sobre inteligencia artificial, programación en Python y pruebas de software.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#linea-tiempo" class="btn btn-primary">Explorar mi recorrido</a>
+          <a href="#evidencias" class="btn btn-secondary">Ver álbum de evidencias</a>
+        </div>
+
+        <div class="student-meta">
+          <strong>Yuliana Mendoza Lorenzo · Matrícula 240808</strong>
+          <span>Ingeniería en Tecnologías de la Información e Innovación Digital (ITIID) · Universidad Tecnológica de Xicotepec de Juárez</span>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="hero-frame">
+          
+            <img src="static/img/conferenciamiercoles.jpeg" alt="2° Congreso Internacional NEXT UTXJ 2026" />
+          
+        </div>
+        <div class="hero-sticky-note">
+          <strong>Probar, programar y detectar fallos también es aprender.</strong>
+          <span>2° Congreso Internacional NEXT UTXJ 2026</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DIRECTO A MIS APUNTES -->
+  <section id="ponencias" class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">Directo a mis apuntes</span>
+        <h2>Las ponencias en las que participé</h2>
+        <p>Selecciona un tema para ir a mi resumen en mis propias palabras y su evidencia.</p>
+      </div>
+
+      <div class="ponencias-grid">
+        
+        <a href="#evento-01" class="ponencia-card">
+          <div>
+            <span class="ponencia-tag">Lunes 23 Nov</span>
+            <h3>De las Palabras a la Inteligencia Artificial: PLN en Español</h3>
+            <p class="speaker">Dr. Víctor Giovanni Morales Trujillo</p>
+          </div>
+          <span class="ponencia-link">Ver resumen →</span>
+        </a>
+        
+        <a href="#evento-02" class="ponencia-card">
+          <div>
+            <span class="ponencia-tag">Lunes 23 Nov</span>
+            <h3>Innovación digital con Inteligencia Artificial responsable e inclusiva: sesgos algorítmicos, transparencia y representación equitativa</h3>
+            <p class="speaker">Dra. Yenny Villuendas-Rey</p>
+          </div>
+          <span class="ponencia-link">Ver resumen →</span>
+        </a>
+        
+        <a href="#evento-03" class="ponencia-card">
+          <div>
+            <span class="ponencia-tag">Lunes 23 Nov</span>
+            <h3>No se acabó el futuro: cómo trabajar con IA, LLMs y agentes sin quedarte atrás</h3>
+            <p class="speaker">Mtra. Erika Vilches González (Microsoft)</p>
+          </div>
+          <span class="ponencia-link">Ver resumen →</span>
+        </a>
+        
+        <a href="#evento-04" class="ponencia-card">
+          <div>
+            <span class="ponencia-tag">Lunes 23 Nov</span>
+            <h3>Hackeando Mentes: La ingeniería Social y su impacto en México</h3>
+            <p class="speaker">MGTI. Ricardo Luis Ignacio Sánchez</p>
+          </div>
+          <span class="ponencia-link">Ver resumen →</span>
+        </a>
+        
+        <a href="#evento-05" class="ponencia-card">
+          <div>
+            <span class="ponencia-tag">Lunes 23 Nov</span>
+            <h3>Ask Me Anything: Pregunta lo que quieras a un Ex-Googler y emprendedor en IA Responsable</h3>
+            <p class="speaker">Dr. Héctor Pérez-Urbina (Tlanextli Group)</p>
+          </div>
+          <span class="ponencia-link">Ver resumen →</span>
+        </a>
+        
+        <a href="#evento-06" class="ponencia-card">
+          <div>
+            <span class="ponencia-tag">Lunes 23 Nov</span>
+            <h3>IA en entornos de desarrollo reales</h3>
+            <p class="speaker">Ing. Irving Jahir Ramírez Flores</p>
+          </div>
+          <span class="ponencia-link">Ver resumen →</span>
+        </a>
+        
+        <a href="#evento-07" class="ponencia-card">
+          <div>
+            <span class="ponencia-tag">Lunes 23 Nov</span>
+            <h3>Multimodal Architecture for Mobile Robot Navigation Combining Natural Language Commands and Learning from Demonstration</h3>
+            <p class="speaker">Mtro. Alexander Agudelo Cardenas</p>
+          </div>
+          <span class="ponencia-link">Ver resumen →</span>
+        </a>
+        
+        <a href="#evento-08" class="ponencia-card">
+          <div>
+            <span class="ponencia-tag">Lunes 23 Nov</span>
+            <h3>Análisis de datos para la toma de decisiones estratégicas</h3>
+            <p class="speaker">Dra. Lesly Katherin Herrera Riveros</p>
+          </div>
+          <span class="ponencia-link">Ver resumen →</span>
+        </a>
+        
+        <a href="#evento-09" class="ponencia-card">
+          <div>
+            <span class="ponencia-tag">Miércoles 25 Nov</span>
+            <h3>Análisis de la marcha humana basado en inteligencia artificial y ambientes virtuales</h3>
+            <p class="speaker">Dr. Juan Carlos González Islas</p>
+          </div>
+          <span class="ponencia-link">Ver resumen →</span>
+        </a>
+        
+        <a href="#evento-10" class="ponencia-card">
+          <div>
+            <span class="ponencia-tag">Miércoles 25 Nov</span>
+            <h3>Estado Actual de la Inteligencia Artificial</h3>
+            <p class="speaker">Dr. Felix Agustín Castro Espinoza</p>
+          </div>
+          <span class="ponencia-link">Ver resumen →</span>
+        </a>
+        
+        <a href="#evento-11" class="ponencia-card">
+          <div>
+            <span class="ponencia-tag">Miércoles 25 Nov</span>
+            <h3>Conectar, proteger y evolucionar: seguridad informática en la era de la inteligencia artificial</h3>
+            <p class="speaker">Ing. Sergio Cruz Molina</p>
+          </div>
+          <span class="ponencia-link">Ver resumen →</span>
+        </a>
+        
+        <a href="#evento-12" class="ponencia-card">
+          <div>
+            <span class="ponencia-tag">Miércoles 25 Nov</span>
+            <h3>Machine Learning: aplicaciones en la salud</h3>
+            <p class="speaker">Dra. Abril Valeria Uriarte Arcia</p>
+          </div>
+          <span class="ponencia-link">Ver resumen →</span>
+        </a>
+        
+        <a href="#evento-13" class="ponencia-card">
+          <div>
+            <span class="ponencia-tag">Miércoles 25 Nov</span>
+            <h3>La transición hacia el diagnóstico Médico Aumentado por IA</h3>
+            <p class="speaker">Dr. Antonio Alarcón Paredes</p>
+          </div>
+          <span class="ponencia-link">Ver resumen →</span>
+        </a>
+        
+        <a href="#evento-14" class="ponencia-card">
+          <div>
+            <span class="ponencia-tag">Miércoles 25 Nov</span>
+            <h3>Descifrando el sueño: El impacto de la Inteligencia Artificial en la Apnea Obstructiva</h3>
+            <p class="speaker">Dr. Elías Jesús Ventura Molina</p>
+          </div>
+          <span class="ponencia-link">Ver resumen →</span>
+        </a>
+        
+        <a href="#evento-15" class="ponencia-card">
+          <div>
+            <span class="ponencia-tag">Jueves 26 Nov</span>
+            <h3>Construyendo tu ventaja desde cero</h3>
+            <p class="speaker">Adolfo Lazzari (Ponente Principal)</p>
+          </div>
+          <span class="ponencia-link">Ver resumen →</span>
+        </a>
+        
+        <a href="#evento-16" class="ponencia-card">
+          <div>
+            <span class="ponencia-tag">Viernes 27 Nov</span>
+            <h3>6ª Demostración de Proyectos Integradores 2026</h3>
+            <p class="speaker">Área de Tecnologías de la Información</p>
+          </div>
+          <span class="ponencia-link">Ver resumen →</span>
+        </a>
+        
+        <a href="#evento-17" class="ponencia-card">
+          <div>
+            <span class="ponencia-tag">Viernes 27 Nov</span>
+            <h3>Si todo está saliendo bien, algo estás haciendo mal</h3>
+            <p class="speaker">Rafa Carbajal (Ponente Principal)</p>
+          </div>
+          <span class="ponencia-link">Ver resumen →</span>
+        </a>
+        
+        <a href="#evento-18" class="ponencia-card">
+          <div>
+            <span class="ponencia-tag">Viernes 27 Nov</span>
+            <h3>Conferencia Magistral: Disciplina y alto rendimiento</h3>
+            <p class="speaker">Atleta Duilio Jared Carrillo González</p>
+          </div>
+          <span class="ponencia-link">Ver resumen →</span>
+        </a>
+        
+        <a href="#evento-19" class="ponencia-card">
+          <div>
+            <span class="ponencia-tag">Viernes 27 Nov</span>
+            <h3>¿IA-tu sabes?</h3>
+            <p class="speaker">L.S.C.A. Raúl Eduardo González Argote</p>
+          </div>
+          <span class="ponencia-link">Ver resumen →</span>
+        </a>
+        
+        <a href="#evento-20" class="ponencia-card">
+          <div>
+            <span class="ponencia-tag">Viernes 27 Nov</span>
+            <h3>Copilotos en el Aula: Código, Algoritmos y el Futuro de la Educación con IA</h3>
+            <p class="speaker">Ing. Fernando Alberto Aguilar Cano</p>
+          </div>
+          <span class="ponencia-link">Ver resumen →</span>
+        </a>
+        
+        <a href="#evento-21" class="ponencia-card">
+          <div>
+            <span class="ponencia-tag">Viernes 27 Nov</span>
+            <h3>¿De qué escuela vienes?</h3>
+            <p class="speaker">I.T.I.C. Rodolfo J. Cuevas Cabrera</p>
+          </div>
+          <span class="ponencia-link">Ver resumen →</span>
+        </a>
+        
+        <a href="#evento-22" class="ponencia-card">
+          <div>
+            <span class="ponencia-tag">Viernes 27 Nov</span>
+            <h3>Del Código al Dato: Construyendo la Tecnología del Futuro</h3>
+            <p class="speaker">Ing. Uriel Arturo Leal Romero</p>
+          </div>
+          <span class="ponencia-link">Ver resumen →</span>
+        </a>
+        
+        <a href="#evento-23" class="ponencia-card">
+          <div>
+            <span class="ponencia-tag">Viernes 27 Nov</span>
+            <h3>Más Allá del Producto: Personas, Procesos e Innovación</h3>
+            <p class="speaker">I.T.I.C. Edith Calva Pacheco</p>
+          </div>
+          <span class="ponencia-link">Ver resumen →</span>
+        </a>
+        
+        <a href="#evento-24" class="ponencia-card">
+          <div>
+            <span class="ponencia-tag">Viernes 27 Nov</span>
+            <h3>Ecosistemas Digitales y Clausura del Congreso</h3>
+            <p class="speaker">M.B.A. Perla Salcedo Sánchez</p>
+          </div>
+          <span class="ponencia-link">Ver resumen →</span>
+        </a>
+        
+      </div>
+    </div>
+  </section>
+
+  <!-- LÍNEA DE TIEMPO -->
+  <section id="linea-tiempo" class="section section-alt">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">De la curiosidad a la práctica</span>
+        <h2>Mi línea de aprendizaje</h2>
+        <p>Recorrido por día con lo que entendí de cada conferencia y lo que hice en los talleres prácticos.</p>
+      </div>
+
+      <div class="timeline-controls">
+        <button class="filter-btn active" data-filter="all">Todo (27)</button>
+        <button class="filter-btn" data-filter="Lunes 23 Nov">Lunes 23</button>
+        <button class="filter-btn" data-filter="Miércoles 25 Nov">Miércoles 25</button>
+        <button class="filter-btn" data-filter="Jueves 26 Nov">Jueves 26</button>
+        <button class="filter-btn" data-filter="Viernes 27 Nov">Viernes 27</button>
+        <button class="filter-btn" data-filter="Taller">Talleres</button>
+        <input type="text" id="searchInput" class="search-input" placeholder="Buscar tema o ponente..." />
+      </div>
+
+      <div class="timeline" id="timelineList">
+        
+        <article id="evento-01" class="timeline-item" data-tipo="Conferencia" data-dia="Lunes 23 Nov">
+          <div class="timeline-marker ">01</div>
+          <div class="timeline-card ">
+            <div class="card-top">
+              <span class="pill-type ">Conferencia</span>
+              <span class="card-date">Lunes 23 de noviembre · 09:00 - 10:00 a.m.</span>
+            </div>
+            <h3>De las Palabras a la Inteligencia Artificial: PLN en Español</h3>
+            <p class="speaker-name">Dr. Víctor Giovanni Morales Trujillo</p>
+            <div class="desc-propia">En esta plática entendí la importancia que tiene el español en todo el mundo y por qué hace falta entrenar modelos de IA directamente en nuestro idioma. Me quedó claro que no basta con traducir todo del inglés, porque se pierde el contexto real de cómo hablamos nosotros.</div>
+            
+            <div class="evidence-box">
+              <span class="evidence-label">Evidencia:</span>
+              <img src="static/img/image1.png" alt="Evidencia · De las Palabras a la Inteligencia Artificial: PLN en Español" onclick="openModal(this)" />
+            </div>
+            
+          </div>
+        </article>
+        
+        <article id="evento-02" class="timeline-item" data-tipo="Conferencia" data-dia="Lunes 23 Nov">
+          <div class="timeline-marker ">02</div>
+          <div class="timeline-card ">
+            <div class="card-top">
+              <span class="pill-type ">Conferencia</span>
+              <span class="card-date">Lunes 23 de noviembre · 10:00 - 11:00 a.m.</span>
+            </div>
+            <h3>Innovación digital con Inteligencia Artificial responsable e inclusiva: sesgos algorítmicos, transparencia y representación equitativa</h3>
+            <p class="speaker-name">Dra. Yenny Villuendas-Rey</p>
+            <div class="desc-propia">Aquí nos hablaron sobre la ética al crear inteligencia artificial. Aprendí que un sistema no solo debe dar respuestas rápidas, sino también ser justo y cuidar que los datos con los que aprende no tengan prejuicios ni pongan en riesgo la privacidad de las personas.</div>
+            
+            <div class="evidence-box">
+              <span class="evidence-label">Evidencia:</span>
+              <img src="static/img/image2.png" alt="Evidencia · Innovación digital con Inteligencia Artificial responsable e inclusiva: sesgos algorítmicos, transparencia y representación equitativa" onclick="openModal(this)" />
+            </div>
+            
+          </div>
+        </article>
+        
+        <article id="evento-03" class="timeline-item" data-tipo="Conferencia" data-dia="Lunes 23 Nov">
+          <div class="timeline-marker ">03</div>
+          <div class="timeline-card ">
+            <div class="card-top">
+              <span class="pill-type ">Conferencia</span>
+              <span class="card-date">Lunes 23 de noviembre · 11:00 a.m. - 12:00 p.m.</span>
+            </div>
+            <h3>No se acabó el futuro: cómo trabajar con IA, LLMs y agentes sin quedarte atrás</h3>
+            <p class="speaker-name">Mtra. Erika Vilches González (Microsoft)</p>
+            <div class="desc-propia">Esta conferencia me ayudó a ver que la IA no nos va a quitar el trabajo, sino que va a cambiar cómo lo hacemos. Nos explicó de forma muy clara cómo funcionan por dentro los modelos de lenguaje y la diferencia entre usar un chat normal, un copiloto de ayuda y un agente que hace tareas por sí solo.</div>
+            
+            <div class="evidence-box">
+              <span class="evidence-label">Evidencia:</span>
+              <img src="static/img/image3.png" alt="Evidencia · No se acabó el futuro: cómo trabajar con IA, LLMs y agentes sin quedarte atrás" onclick="openModal(this)" />
+            </div>
+            
+          </div>
+        </article>
+        
+        <article id="evento-04" class="timeline-item" data-tipo="Conferencia" data-dia="Lunes 23 Nov">
+          <div class="timeline-marker ">04</div>
+          <div class="timeline-card ">
+            <div class="card-top">
+              <span class="pill-type ">Conferencia</span>
+              <span class="card-date">Lunes 23 de noviembre · 01:00 - 02:00 p.m.</span>
+            </div>
+            <h3>Hackeando Mentes: La ingeniería Social y su impacto en México</h3>
+            <p class="speaker-name">MGTI. Ricardo Luis Ignacio Sánchez</p>
+            <div class="desc-propia">En esta sesión vi que muchos ataques informáticos no ocurren por fallos técnicos, sino porque engañan a las personas con mensajes, correos o llamadas falsas. Aprendí a identificar esas trampas que juegan con la prisa o el miedo para no caer en ellas.</div>
+            
+            <div class="evidence-box">
+              <span class="evidence-label">Evidencia:</span>
+              <img src="static/img/image4.png" alt="Evidencia · Hackeando Mentes: La ingeniería Social y su impacto en México" onclick="openModal(this)" />
+            </div>
+            
+          </div>
+        </article>
+        
+        <article id="evento-05" class="timeline-item" data-tipo="Conferencia" data-dia="Lunes 23 Nov">
+          <div class="timeline-marker ">05</div>
+          <div class="timeline-card ">
+            <div class="card-top">
+              <span class="pill-type ">Conferencia</span>
+              <span class="card-date">Lunes 23 de noviembre · 02:00 - 03:00 p.m.</span>
+            </div>
+            <h3>Ask Me Anything: Pregunta lo que quieras a un Ex-Googler y emprendedor en IA Responsable</h3>
+            <p class="speaker-name">Dr. Héctor Pérez-Urbina (Tlanextli Group)</p>
+            <div class="desc-propia">Fue una plática muy abierta de preguntas y respuestas donde el ponente nos contó cómo fue trabajar en Google y emprender su propio proyecto. El consejo que más me gustó fue que hagamos proyectos propios desde ahorita en la universidad y los tengamos bien documentados.</div>
+            
+            <div class="evidence-box">
+              <span class="evidence-label">Evidencia:</span>
+              <img src="static/img/image5.png" alt="Evidencia · Ask Me Anything: Pregunta lo que quieras a un Ex-Googler y emprendedor en IA Responsable" onclick="openModal(this)" />
+            </div>
+            
+          </div>
+        </article>
+        
+        <article id="evento-06" class="timeline-item" data-tipo="Conferencia" data-dia="Lunes 23 Nov">
+          <div class="timeline-marker ">06</div>
+          <div class="timeline-card ">
+            <div class="card-top">
+              <span class="pill-type ">Conferencia</span>
+              <span class="card-date">Lunes 23 de noviembre · 03:00 - 04:00 p.m.</span>
+            </div>
+            <h3>IA en entornos de desarrollo reales</h3>
+            <p class="speaker-name">Ing. Irving Jahir Ramírez Flores</p>
+            <div class="desc-propia">El ingeniero nos enseñó cómo se usan los asistentes de IA en equipos de programación de verdad para encontrar errores y avanzar más rápido. Eso sí, nos recalcó mucho que nunca debemos copiar y pegar código a ciegas, sino revisarlo y entenderlo bien.</div>
+            
+            <div class="evidence-box">
+              <span class="evidence-label">Evidencia:</span>
+              <img src="static/img/image6.png" alt="Evidencia · IA en entornos de desarrollo reales" onclick="openModal(this)" />
+            </div>
+            
+          </div>
+        </article>
+        
+        <article id="evento-07" class="timeline-item" data-tipo="Conferencia" data-dia="Lunes 23 Nov">
+          <div class="timeline-marker ">07</div>
+          <div class="timeline-card ">
+            <div class="card-top">
+              <span class="pill-type ">Conferencia</span>
+              <span class="card-date">Lunes 23 de noviembre · 04:00 - 05:00 p.m.</span>
+            </div>
+            <h3>Multimodal Architecture for Mobile Robot Navigation Combining Natural Language Commands and Learning from Demonstration</h3>
+            <p class="speaker-name">Mtro. Alexander Agudelo Cardenas</p>
+            <div class="desc-propia">Aquí vimos cómo se une la IA con la robótica para que un robot pueda entender órdenes habladas o escritas mientras ve por dónde va con sus cámaras. Me pareció muy interesante cómo aprende a moverse sin chocar a partir de ejemplos.</div>
+            
+            <div class="evidence-box">
+              <span class="evidence-label">Evidencia:</span>
+              <img src="static/img/image7.png" alt="Evidencia · Multimodal Architecture for Mobile Robot Navigation Combining Natural Language Commands and Learning from Demonstration" onclick="openModal(this)" />
+            </div>
+            
+          </div>
+        </article>
+        
+        <article id="evento-08" class="timeline-item" data-tipo="Conferencia" data-dia="Lunes 23 Nov">
+          <div class="timeline-marker ">08</div>
+          <div class="timeline-card ">
+            <div class="card-top">
+              <span class="pill-type ">Conferencia</span>
+              <span class="card-date">Lunes 23 de noviembre · 05:00 - 06:00 p.m.</span>
+            </div>
+            <h3>Análisis de datos para la toma de decisiones estratégicas</h3>
+            <p class="speaker-name">Dra. Lesly Katherin Herrera Riveros</p>
+            <div class="desc-propia">En esta plática aprendí que tener muchos datos no sirve de nada si están desordenados. La doctora nos explicó cómo limpiar esa información y convertirla en gráficas o resultados claros para tomar buenas decisiones en un proyecto.</div>
+            
+            <div class="evidence-box">
+              <span class="evidence-label">Evidencia:</span>
+              <img src="static/img/image8.png" alt="Evidencia · Análisis de datos para la toma de decisiones estratégicas" onclick="openModal(this)" />
+            </div>
+            
+          </div>
+        </article>
+        
+        <article id="evento-09" class="timeline-item" data-tipo="Conferencia" data-dia="Miércoles 25 Nov">
+          <div class="timeline-marker ">09</div>
+          <div class="timeline-card ">
+            <div class="card-top">
+              <span class="pill-type ">Conferencia</span>
+              <span class="card-date">Miércoles 25 de noviembre · 09:00 - 09:50 a.m. · Centro Cultural Xicotepec</span>
+            </div>
+            <h3>Análisis de la marcha humana basado en inteligencia artificial y ambientes virtuales</h3>
+            <p class="speaker-name">Dr. Juan Carlos González Islas</p>
+            <div class="desc-propia">En esta conferencia conocí cómo usan sensores, entornos virtuales e IA para analizar la forma en que camina una persona. Esto ayuda mucho en el área médica para detectar problemas físicos y apoyar en terapias de rehabilitación.</div>
+            
+            <div class="evidence-box">
+              <span class="evidence-label">Evidencia:</span>
+              <img src="static/img/conferenciamiercoles.jpeg" alt="Evidencia · Análisis de la marcha humana basado en inteligencia artificial y ambientes virtuales" onclick="openModal(this)" />
+            </div>
+            
+          </div>
+        </article>
+        
+        <article id="evento-10" class="timeline-item" data-tipo="Conferencia" data-dia="Miércoles 25 Nov">
+          <div class="timeline-marker ">10</div>
+          <div class="timeline-card ">
+            <div class="card-top">
+              <span class="pill-type ">Conferencia</span>
+              <span class="card-date">Miércoles 25 de noviembre · 09:50 - 10:40 a.m. · Centro Cultural Xicotepec</span>
+            </div>
+            <h3>Estado Actual de la Inteligencia Artificial</h3>
+            <p class="speaker-name">Dr. Felix Agustín Castro Espinoza</p>
+            <div class="desc-propia">Aquí nos dieron un repaso de cómo ha avanzado la inteligencia artificial hasta llegar a las herramientas que usamos hoy en día, explicando qué cosas ya puede hacer muy bien y en qué aspectos todavía tiene fallas.</div>
+            
+          </div>
+        </article>
+        
+        <article id="evento-11" class="timeline-item" data-tipo="Conferencia" data-dia="Miércoles 25 Nov">
+          <div class="timeline-marker ">11</div>
+          <div class="timeline-card ">
+            <div class="card-top">
+              <span class="pill-type ">Conferencia</span>
+              <span class="card-date">Miércoles 25 de noviembre · 10:40 - 11:30 a.m. · Centro Cultural Xicotepec</span>
+            </div>
+            <h3>Conectar, proteger y evolucionar: seguridad informática en la era de la inteligencia artificial</h3>
+            <p class="speaker-name">Ing. Sergio Cruz Molina</p>
+            <div class="desc-propia">El ingeniero nos explicó cómo la inteligencia artificial también se está usando tanto para atacar sistemas como para defenderlos, y por qué es tan importante mantener seguras nuestras cuentas, redes y datos personales.</div>
+            
+          </div>
+        </article>
+        
+        <article id="evento-12" class="timeline-item" data-tipo="Conferencia" data-dia="Miércoles 25 Nov">
+          <div class="timeline-marker ">12</div>
+          <div class="timeline-card ">
+            <div class="card-top">
+              <span class="pill-type ">Conferencia</span>
+              <span class="card-date">Miércoles 25 de noviembre · 12:00 - 12:50 p.m. · Centro Cultural Xicotepec</span>
+            </div>
+            <h3>Machine Learning: aplicaciones en la salud</h3>
+            <p class="speaker-name">Dra. Abril Valeria Uriarte Arcia</p>
+            <div class="desc-propia">Me gustó mucho ver cómo el aprendizaje automático se aplica en hospitales y clínicas para revisar estudios médicos y ayudar a detectar enfermedades a tiempo.</div>
+            
+          </div>
+        </article>
+        
+        <article id="evento-13" class="timeline-item" data-tipo="Conferencia" data-dia="Miércoles 25 Nov">
+          <div class="timeline-marker ">13</div>
+          <div class="timeline-card ">
+            <div class="card-top">
+              <span class="pill-type ">Conferencia</span>
+              <span class="card-date">Miércoles 25 de noviembre · 12:50 - 01:40 p.m. · Centro Cultural Xicotepec</span>
+            </div>
+            <h3>La transición hacia el diagnóstico Médico Aumentado por IA</h3>
+            <p class="speaker-name">Dr. Antonio Alarcón Paredes</p>
+            <div class="desc-propia">En esta plática entendí que la IA no busca reemplazar a los doctores, sino servirles como una herramienta de apoyo para analizar radiografías o estudios con mayor precisión.</div>
+            
+          </div>
+        </article>
+        
+        <article id="evento-14" class="timeline-item" data-tipo="Conferencia" data-dia="Miércoles 25 Nov">
+          <div class="timeline-marker ">14</div>
+          <div class="timeline-card ">
+            <div class="card-top">
+              <span class="pill-type ">Conferencia</span>
+              <span class="card-date">Miércoles 25 de noviembre · 01:40 - 02:30 p.m. · Centro Cultural Xicotepec</span>
+            </div>
+            <h3>Descifrando el sueño: El impacto de la Inteligencia Artificial en la Apnea Obstructiva</h3>
+            <p class="speaker-name">Dr. Elías Jesús Ventura Molina</p>
+            <div class="desc-propia">Nos mostraron cómo se pueden analizar datos del sueño con inteligencia artificial para detectar problemas como la apnea de una manera más sencilla y cómoda para los pacientes.</div>
+            
+            <div class="evidence-box">
+              <span class="evidence-label">Evidencia:</span>
+              <img src="static/img/evidenciamiercoles.jpeg" alt="Evidencia · Descifrando el sueño: El impacto de la Inteligencia Artificial en la Apnea Obstructiva" onclick="openModal(this)" />
+            </div>
+            
+          </div>
+        </article>
+        
+        <article id="evento-T1" class="timeline-item" data-tipo="Taller" data-dia="Jueves 26 Nov">
+          <div class="timeline-marker marker-taller">T1</div>
+          <div class="timeline-card taller-highlight">
+            <div class="card-top">
+              <span class="pill-type pill-taller">Taller</span>
+              <span class="card-date">Jueves 26 de noviembre · 08:00 - 10:00 a.m. · Lab 1 (Parte I)</span>
+            </div>
+            <h3>Ingeniería de Prompts y LLMs: Integración de Modelos de Lenguaje Avanzados en Aplicaciones con Python (Parte I)</h3>
+            <p class="speaker-name">M.C.I.C. Alan Carlos Curiel Consuelos, M.C.C. Antonello Garibaldi Rodríguez y D.C.C. Emmanuel Alejandro Ruiz Fonseca (CIC - IPN)</p>
+            <div class="desc-propia">En la primera parte de este taller aprendí a usar Google Colab desde cero y empezamos a trabajar con código en Python. Nos enseñaron cómo escribir buenas instrucciones (prompts) para conectar modelos de lenguaje dentro de nuestros programas.</div>
+            
+            <div class="evidence-box">
+              <span class="evidence-label">Evidencia:</span>
+              <img src="static/img/talleringenieria.png" alt="Evidencia · Ingeniería de Prompts y LLMs: Integración de Modelos de Lenguaje Avanzados en Aplicaciones con Python (Parte I)" onclick="openModal(this)" />
+            </div>
+            
+          </div>
+        </article>
+        
+        <article id="evento-15" class="timeline-item" data-tipo="Conferencia" data-dia="Jueves 26 Nov">
+          <div class="timeline-marker ">15</div>
+          <div class="timeline-card ">
+            <div class="card-top">
+              <span class="pill-type ">Conferencia</span>
+              <span class="card-date">Jueves 26 de noviembre · 10:00 - 11:00 a.m. · Cancha Techada</span>
+            </div>
+            <h3>Construyendo tu ventaja desde cero</h3>
+            <p class="speaker-name">Adolfo Lazzari (Ponente Principal)</p>
+            <div class="desc-propia">Fue una charla muy motivadora sobre cómo empezar proyectos propios sin esperar a tenerlo todo perfecto, aprovechando nuestras habilidades y manteniendo una mentalidad constante para salir adelante.</div>
+            
+            <div class="evidence-box">
+              <span class="evidence-label">Evidencia:</span>
+              <img src="static/img/evideniaconfe.jpeg" alt="Evidencia · Construyendo tu ventaja desde cero" onclick="openModal(this)" />
+            </div>
+            
+          </div>
+        </article>
+        
+        <article id="evento-T2" class="timeline-item" data-tipo="Taller" data-dia="Jueves 26 Nov">
+          <div class="timeline-marker marker-taller">T2</div>
+          <div class="timeline-card taller-highlight">
+            <div class="card-top">
+              <span class="pill-type pill-taller">Taller</span>
+              <span class="card-date">Jueves 26 de noviembre · 11:00 a.m. - 01:00 p.m. · Lab 1 (Parte II)</span>
+            </div>
+            <h3>Ingeniería de Prompts y LLMs: Integración de Modelos de Lenguaje Avanzados en Aplicaciones con Python (Parte II)</h3>
+            <p class="speaker-name">M.C.I.C. Alan Carlos Curiel Consuelos, M.C.C. Antonello Garibaldi Rodríguez y D.C.C. Emmanuel Alejandro Ruiz Fonseca (CIC - IPN)</p>
+            <div class="desc-propia">En la segunda parte seguimos practicando en Google Colab con código en Python y aprendimos a usar LLMs directamente en Python para resolver ejercicios prácticos y comprobar que las respuestas del programa funcionaran bien.</div>
+            
+            <div class="evidence-box">
+              <span class="evidence-label">Evidencia:</span>
+              <img src="static/img/evideniatalleringenieria.jpeg" alt="Evidencia · Ingeniería de Prompts y LLMs: Integración de Modelos de Lenguaje Avanzados en Aplicaciones con Python (Parte II)" onclick="openModal(this)" />
+            </div>
+            
+          </div>
+        </article>
+        
+        <article id="evento-T3" class="timeline-item" data-tipo="Taller" data-dia="Jueves 26 Nov">
+          <div class="timeline-marker marker-taller">T3</div>
+          <div class="timeline-card taller-highlight">
+            <div class="card-top">
+              <span class="pill-type pill-taller">Taller</span>
+              <span class="card-date">Jueves 26 de noviembre · 02:00 - 06:00 p.m. · Lab 1</span>
+            </div>
+            <h3>Houston, tenemos un bug: pruebas automatizadas y observabilidad en una app real, caso de uso OrbitaKids</h3>
+            <p class="speaker-name">Ing. René Jesús Nochebuena Guerrero</p>
+            <div class="desc-propia">Este taller estuvo muy interesante porque fue totalmente práctico: hicimos una práctica con un juego en tiempo real llamado OrbitaKids que nos compartió el ingeniero. Ahí nos pusimos a detectar fallos (bugs) directamente en el juego y vimos en tiempo real cómo actuaba y respondía el sistema ante cada error.</div>
+            
+            <div class="evidence-box">
+              <span class="evidence-label">Evidencia:</span>
+              <img src="static/img/evidenciaorvitakids.jpeg" alt="Evidencia · Houston, tenemos un bug: pruebas automatizadas y observabilidad en una app real, caso de uso OrbitaKids" onclick="openModal(this)" />
+            </div>
+            
+          </div>
+        </article>
+        
+        <article id="evento-16" class="timeline-item" data-tipo="Conferencia" data-dia="Viernes 27 Nov">
+          <div class="timeline-marker ">16</div>
+          <div class="timeline-card ">
+            <div class="card-top">
+              <span class="pill-type ">Conferencia</span>
+              <span class="card-date">Viernes 27 de noviembre · 09:00 a.m. · Cancha Techada</span>
+            </div>
+            <h3>6ª Demostración de Proyectos Integradores 2026</h3>
+            <p class="speaker-name">Área de Tecnologías de la Información</p>
+            <div class="desc-propia">Estuve viendo los proyectos integradores que presentaron los compañeros de la carrera, donde aplicaron programación, bases de datos y desarrollo web para resolver problemas reales.</div>
+            
+          </div>
+        </article>
+        
+        <article id="evento-17" class="timeline-item" data-tipo="Conferencia" data-dia="Viernes 27 Nov">
+          <div class="timeline-marker ">17</div>
+          <div class="timeline-card ">
+            <div class="card-top">
+              <span class="pill-type ">Conferencia</span>
+              <span class="card-date">Viernes 27 de noviembre · 09:00 - 10:30 a.m. · Cancha Techada</span>
+            </div>
+            <h3>Si todo está saliendo bien, algo estás haciendo mal</h3>
+            <p class="speaker-name">Rafa Carbajal (Ponente Principal)</p>
+            <div class="desc-propia">Fue una plática muy entretenida donde nos hizo reflexionar sobre que equivocarse y enfrentar problemas es parte normal de aprender ciencia y tecnología, y que de esos errores salen las mejores mejoras.</div>
+            
+          </div>
+        </article>
+        
+        <article id="evento-18" class="timeline-item" data-tipo="Conferencia" data-dia="Viernes 27 Nov">
+          <div class="timeline-marker ">18</div>
+          <div class="timeline-card ">
+            <div class="card-top">
+              <span class="pill-type ">Conferencia</span>
+              <span class="card-date">Viernes 27 de noviembre · 10:30 - 11:00 a.m. · Cancha Techada</span>
+            </div>
+            <h3>Conferencia Magistral: Disciplina y alto rendimiento</h3>
+            <p class="speaker-name">Atleta Duilio Jared Carrillo González</p>
+            <div class="desc-propia">Nos platicó su experiencia como deportista de alto rendimiento y cómo la constancia, el esfuerzo diario y la disciplina sirven tanto en el deporte como en nuestros estudios.</div>
+            
+          </div>
+        </article>
+        
+        <article id="evento-19" class="timeline-item" data-tipo="Conferencia" data-dia="Viernes 27 Nov">
+          <div class="timeline-marker ">19</div>
+          <div class="timeline-card ">
+            <div class="card-top">
+              <span class="pill-type ">Conferencia</span>
+              <span class="card-date">Viernes 27 de noviembre · 11:00 - 11:30 a.m. · Cancha Techada</span>
+            </div>
+            <h3>¿IA-tu sabes?</h3>
+            <p class="speaker-name">L.S.C.A. Raúl Eduardo González Argote</p>
+            <div class="desc-propia">En esta charla repasamos de forma sencilla cómo está presente la inteligencia artificial en las herramientas que usamos todos los días y cómo sacarle provecho en la escuela.</div>
+            
+          </div>
+        </article>
+        
+        <article id="evento-20" class="timeline-item" data-tipo="Conferencia" data-dia="Viernes 27 Nov">
+          <div class="timeline-marker ">20</div>
+          <div class="timeline-card ">
+            <div class="card-top">
+              <span class="pill-type ">Conferencia</span>
+              <span class="card-date">Viernes 27 de noviembre · 11:30 a.m. - 12:00 p.m. · Cancha Techada</span>
+            </div>
+            <h3>Copilotos en el Aula: Código, Algoritmos y el Futuro de la Educación con IA</h3>
+            <p class="speaker-name">Ing. Fernando Alberto Aguilar Cano</p>
+            <div class="desc-propia">Aprendí cómo podemos usar las herramientas de IA como un apoyo para entender mejor la lógica de programación y los algoritmos, sin dejar que hagan toda la tarea por nosotros.</div>
+            
+          </div>
+        </article>
+        
+        <article id="evento-21" class="timeline-item" data-tipo="Conferencia" data-dia="Viernes 27 Nov">
+          <div class="timeline-marker ">21</div>
+          <div class="timeline-card ">
+            <div class="card-top">
+              <span class="pill-type ">Conferencia</span>
+              <span class="card-date">Viernes 27 de noviembre · 12:45 - 01:30 p.m. · Cancha Techada</span>
+            </div>
+            <h3>¿De qué escuela vienes?</h3>
+            <p class="speaker-name">I.T.I.C. Rodolfo J. Cuevas Cabrera</p>
+            <div class="desc-propia">Fue una plática muy cercana sobre lo que significa estudiar en una universidad tecnológica y cómo nuestra preparación práctica nos ayuda a competir en el mundo laboral.</div>
+            
+          </div>
+        </article>
+        
+        <article id="evento-22" class="timeline-item" data-tipo="Conferencia" data-dia="Viernes 27 Nov">
+          <div class="timeline-marker ">22</div>
+          <div class="timeline-card ">
+            <div class="card-top">
+              <span class="pill-type ">Conferencia</span>
+              <span class="card-date">Viernes 27 de noviembre · 01:30 - 02:15 p.m. · Cancha Techada</span>
+            </div>
+            <h3>Del Código al Dato: Construyendo la Tecnología del Futuro</h3>
+            <p class="speaker-name">Ing. Uriel Arturo Leal Romero</p>
+            <div class="desc-propia">Aquí nos explicaron cómo se conecta el saber programar con el buen manejo de los datos para crear aplicaciones útiles y bien hechas.</div>
+            
+          </div>
+        </article>
+        
+        <article id="evento-23" class="timeline-item" data-tipo="Conferencia" data-dia="Viernes 27 Nov">
+          <div class="timeline-marker ">23</div>
+          <div class="timeline-card ">
+            <div class="card-top">
+              <span class="pill-type ">Conferencia</span>
+              <span class="card-date">Viernes 27 de noviembre · 02:15 - 03:00 p.m. · Cancha Techada</span>
+            </div>
+            <h3>Más Allá del Producto: Personas, Procesos e Innovación</h3>
+            <p class="speaker-name">I.T.I.C. Edith Calva Pacheco</p>
+            <div class="desc-propia">Me quedó claro que para que un proyecto tecnológico funcione bien no solo importa el código, sino también saber trabajar en equipo, organizar bien los pasos y pensar en quien lo va a usar.</div>
+            
+          </div>
+        </article>
+        
+        <article id="evento-24" class="timeline-item" data-tipo="Conferencia" data-dia="Viernes 27 Nov">
+          <div class="timeline-marker ">24</div>
+          <div class="timeline-card ">
+            <div class="card-top">
+              <span class="pill-type ">Conferencia</span>
+              <span class="card-date">Viernes 27 de noviembre · 03:00 - 03:45 p.m. · Cancha Techada</span>
+            </div>
+            <h3>Ecosistemas Digitales y Clausura del Congreso</h3>
+            <p class="speaker-name">M.B.A. Perla Salcedo Sánchez</p>
+            <div class="desc-propia">Con esta plática cerramos el Congreso NEXT 2026, viendo cómo todas las plataformas, servicios y herramientas digitales se conectan entre sí hoy en día.</div>
+            
+          </div>
+        </article>
+        
+      </div>
+    </div>
+  </section>
+
+  <!-- APARTADO DE TALLERES -->
+  <section id="talleres" class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">Aprender Haciendo</span>
+        <h2>Talleres Prácticos · Jueves 26 de noviembre</h2>
+        <p>Mi experiencia trabajando directamente en Google Colab con Python y probando un juego en tiempo real para encontrar fallos.</p>
+      </div>
+
+      <div class="talleres-grid">
+        <div class="taller-box">
+          <img src="static/img/evidenciaorvitakids.jpeg" alt="Taller Búsqueda de Bugs en OrbitaKids" onclick="openModal(this)" />
+          <div class="taller-box-body">
+            <h3>Houston, tenemos un bug: pruebas y observabilidad en OrbitaKids</h3>
+            <p class="taller-instructor">Ing. René Jesús Nochebuena Guerrero · Lab 1</p>
+            <p class="taller-text">
+              Este taller estuvo muy interesante porque fue totalmente práctico: hicimos una práctica con un juego en tiempo real llamado <strong>OrbitaKids</strong> que nos compartió el ingeniero. Ahí nos pusimos a detectar fallos (bugs) directamente en el juego y vimos en tiempo real cómo actuaba y respondía el sistema ante cada error.
+            </p>
+            <div class="taller-chips">
+              <span>Juego en tiempo real</span>
+              <span>Detección de bugs</span>
+              <span>Práctica en vivo</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="taller-box">
+          <img src="static/img/talleringenieria.png" alt="Taller Ingeniería de Prompts y LLMs en Python" onclick="openModal(this)" />
+          <div class="taller-box-body">
+            <h3>Ingeniería de Prompts y LLMs: Integración en Python</h3>
+            <p class="taller-instructor">M.C.I.C. Alan Carlos Curiel, M.C.C. Antonello Garibaldi y D.C.C. Emmanuel Alejandro Ruiz (CIC - IPN)</p>
+            <p class="taller-text">
+              En este taller aprendí a utilizar <strong>Google Colab</strong>, trabajamos directamente con código en <strong>Python</strong> y aprendimos a usar <strong>LLMs en Python</strong> escribiendo instrucciones (prompts) claras para armar ejercicios prácticos y revisar que todo funcionara bien.
+            </p>
+            <div class="taller-chips">
+              <span>Google Colab</span>
+              <span>Código en Python</span>
+              <span>LLMs en Python</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REFLEXIÓN FINAL -->
+  <section id="reflexion" class="section section-alt">
+    <div class="container">
+      <div class="section-header">
+        <h2>Mi siguiente paso empieza aquí.</h2>
+        <p>Mis conclusiones, mis puntos de interés y mi meta personal.</p>
+      </div>
+
+      <div class="closing-note-banner">
+        Reflexión personal sobre lo que aprendí en las conferencias y en los talleres prácticos del Congreso NEXT 2026.
+      </div>
+
+      <div class="reflections-grid">
+        <div class="reflection-card">
+          <span class="reflection-num">01</span>
+          <h3>Mis conclusiones</h3>
+          <p>
+            Participar en el Congreso NEXT 2026 me ayudó a entender mejor cómo se aplica en la vida real lo que vemos en la carrera. Las conferencias me dieron una idea más clara sobre la inteligencia artificial, la seguridad digital y el manejo de datos, pero lo que más me gustó fueron los talleres prácticos. Probar un juego en tiempo real para buscar bugs y trabajar con Python y LLMs en Google Colab me dejó claro que no basta con programar algo rápido: también hay que saber revisarlo, probarlo y asegurarse de que funcione bien.
+          </p>
+        </div>
+
+        <div class="reflection-card">
+          <span class="reflection-num">02</span>
+          <h3>Mis puntos de interés</h3>
+          <p>
+            Los temas que más llamaron mi atención fueron el uso de modelos de lenguaje (LLMs) aplicados en Python y Google Colab, así como el área de pruebas de software para encontrar fallos y observar cómo responde una aplicación en tiempo real. También me interesó bastante cómo prevenir engaños digitales y cómo limpiar y analizar datos para tomar buenas decisiones en un proyecto.
+          </p>
+        </div>
+
+        <div class="reflection-card">
+          <span class="reflection-num">03</span>
+          <h3>Mi meta personal</h3>
+          <p>
+            Para las próximas semanas quiero seguir practicando en Google Colab con ejercicios en Python apoyándome en prompts bien hechos, sin dejar de revisar por mi cuenta cada línea de código. Además, en mis siguientes prácticas y proyectos escolares quiero tomarme el tiempo de hacer pruebas reales para detectar fallos antes de entregarlos y subir mis avances bien ordenados a mi repositorio en GitHub.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ÁLBUM DE EVIDENCIAS (HASTA ABAJO) -->
+  <section id="evidencias" class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">La experiencia, en imágenes</span>
+        <h2>Álbum de evidencias</h2>
+        <p>Capturas y fotografías de las conferencias y talleres prácticos del Congreso NEXT 2026. Haz clic en cualquiera para verla más grande.</p>
+      </div>
+
+      <div class="gallery-grid">
+        
+        <figure class="gallery-item" onclick="openModal(this.querySelector('img'))">
+          <img src="static/img/evidencia1.png" alt="Evidencia 01 · Congreso NEXT 2026" />
+          <figcaption>Evidencia 01 · Congreso NEXT 2026</figcaption>
+        </figure>
+        
+        <figure class="gallery-item" onclick="openModal(this.querySelector('img'))">
+          <img src="static/img/evidencia2.png" alt="Evidencia 02 · Congreso NEXT 2026" />
+          <figcaption>Evidencia 02 · Congreso NEXT 2026</figcaption>
+        </figure>
+        
+        <figure class="gallery-item" onclick="openModal(this.querySelector('img'))">
+          <img src="static/img/evidencia3.png" alt="Evidencia 03 · Congreso NEXT 2026" />
+          <figcaption>Evidencia 03 · Congreso NEXT 2026</figcaption>
+        </figure>
+        
+        <figure class="gallery-item" onclick="openModal(this.querySelector('img'))">
+          <img src="static/img/evidencia4.png" alt="Evidencia 04 · Congreso NEXT 2026" />
+          <figcaption>Evidencia 04 · Congreso NEXT 2026</figcaption>
+        </figure>
+        
+        <figure class="gallery-item" onclick="openModal(this.querySelector('img'))">
+          <img src="static/img/evidencia5.png" alt="Evidencia 05 · Congreso NEXT 2026" />
+          <figcaption>Evidencia 05 · Congreso NEXT 2026</figcaption>
+        </figure>
+        
+        <figure class="gallery-item" onclick="openModal(this.querySelector('img'))">
+          <img src="static/img/evidencia6.png" alt="Evidencia 06 · Congreso NEXT 2026" />
+          <figcaption>Evidencia 06 · Congreso NEXT 2026</figcaption>
+        </figure>
+        
+        <figure class="gallery-item" onclick="openModal(this.querySelector('img'))">
+          <img src="static/img/evidencia7.png" alt="Evidencia 07 · Congreso NEXT 2026" />
+          <figcaption>Evidencia 07 · Congreso NEXT 2026</figcaption>
+        </figure>
+        
+        <figure class="gallery-item" onclick="openModal(this.querySelector('img'))">
+          <img src="static/img/conferenciamiercoles.jpeg" alt="Conferencia Miércoles 25 Nov · Centro Cultural Xicotepec" />
+          <figcaption>Conferencia Miércoles 25 Nov · Centro Cultural Xicotepec</figcaption>
+        </figure>
+        
+        <figure class="gallery-item" onclick="openModal(this.querySelector('img'))">
+          <img src="static/img/evidenciamiercoles.jpeg" alt="Evidencia Miércoles 25 Nov · Conferencias Presenciales" />
+          <figcaption>Evidencia Miércoles 25 Nov · Conferencias Presenciales</figcaption>
+        </figure>
+        
+        <figure class="gallery-item" onclick="openModal(this.querySelector('img'))">
+          <img src="static/img/evideniaconfe.jpeg" alt="Conferencia Magistral · Adolfo Lazzari" />
+          <figcaption>Conferencia Magistral · Adolfo Lazzari</figcaption>
+        </figure>
+        
+        <figure class="gallery-item" onclick="openModal(this.querySelector('img'))">
+          <img src="static/img/talleringenieria.png" alt="Taller IPN · Google Colab, Python y LLMs" />
+          <figcaption>Taller IPN · Google Colab, Python y LLMs</figcaption>
+        </figure>
+        
+        <figure class="gallery-item" onclick="openModal(this.querySelector('img'))">
+          <img src="static/img/evideniatalleringenieria.jpeg" alt="Evidencia Taller · Ingeniería de Prompts en Python" />
+          <figcaption>Evidencia Taller · Ingeniería de Prompts en Python</figcaption>
+        </figure>
+        
+        <figure class="gallery-item" onclick="openModal(this.querySelector('img'))">
+          <img src="static/img/evidenciaorvitakids.jpeg" alt="Taller OrbitaKids · Pruebas y Búsqueda de Bugs en Tiempo Real" />
+          <figcaption>Taller OrbitaKids · Pruebas y Búsqueda de Bugs en Tiempo Real</figcaption>
+        </figure>
+        
+        <figure class="gallery-item" onclick="openModal(this.querySelector('img'))">
+          <img src="static/img/evidenciaorbitakids.jpeg" alt="Evidencia OrbitaKids · Detección de Fallos en Tiempo Real" />
+          <figcaption>Evidencia OrbitaKids · Detección de Fallos en Tiempo Real</figcaption>
+        </figure>
+        
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <p><strong>Yuliana Mendoza Lorenzo</strong> · Matrícula 240808 · Ingeniería en Tecnologías de la Información e Innovación Digital</p>
+      <p>Universidad Tecnológica de Xicotepec de Juárez · 2° Congreso Internacional NEXT UTXJ 2026</p>
+    </div>
+  </footer>
+
+  <div id="imageModal" class="modal" onclick="closeModal()">
+    <span class="modal-close">&times;</span>
+    <img class="modal-content" id="modalImg" alt="Evidencia ampliada" />
+    <p id="modalCaption" class="modal-caption"></p>
+  </div>
+
+  <script>
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const timelineItems = document.querySelectorAll('.timeline-item');
+    const searchInput = document.getElementById('searchInput');
+
+    let currentFilter = 'all';
+
+    function filterTimeline() {
+      const query = searchInput.value.toLowerCase().trim();
+      timelineItems.forEach((item) => {
+        const tipo = item.getAttribute('data-tipo');
+        const dia = item.getAttribute('data-dia');
+        const text = item.textContent.toLowerCase();
+        const matchesFilter = currentFilter === 'all' || tipo === currentFilter || dia === currentFilter;
+        const matchesSearch = !query || text.includes(query);
+        item.classList.toggle('hidden', !(matchesFilter && matchesSearch));
+      });
+    }
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentFilter = btn.getAttribute('data-filter');
+        filterTimeline();
+      });
+    });
+
+    searchInput.addEventListener('input', filterTimeline);
+
+    function openModal(imgElement) {
+      const modal = document.getElementById('imageModal');
+      document.getElementById('modalImg').src = imgElement.src;
+      document.getElementById('modalCaption').textContent = imgElement.alt || 'Evidencia Congreso NEXT 2026';
+      modal.classList.add('open');
+    }
+
+    function closeModal() {
+      document.getElementById('imageModal').classList.remove('open');
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeModal();
+    });
+  </script>
+</body>
+</html>
